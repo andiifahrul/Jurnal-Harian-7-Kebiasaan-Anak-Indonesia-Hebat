@@ -206,6 +206,18 @@ CREATE POLICY "Teachers view journals in own classes or admin/bk all"
     )
   );
 
+DROP POLICY IF EXISTS "Teachers delete journals in own classes or admin/bk all" ON public.daily_journals;
+CREATE POLICY "Teachers delete journals in own classes or admin/bk all"
+  ON public.daily_journals FOR DELETE TO authenticated
+  USING (
+    public.is_admin_or_bk()
+    OR EXISTS (
+      SELECT 1 FROM public.students s
+      WHERE s.id = daily_journals.student_id
+        AND public.teacher_owns_class(s.class_name)
+    )
+  );
+
 -- JOURNAL_ANSWERS
 DROP POLICY IF EXISTS "Anon manage today journal answers" ON public.journal_answers;
 CREATE POLICY "Anon manage today journal answers"
@@ -261,6 +273,8 @@ GRANT INSERT, UPDATE, DELETE ON
   public.students,
   public.journal_questions
 TO authenticated;
+
+GRANT DELETE ON public.daily_journals TO authenticated;
 
 GRANT EXECUTE ON FUNCTION
   public.current_wita_date(),

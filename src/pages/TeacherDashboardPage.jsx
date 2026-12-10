@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { formatShortDate, getWitaDateString, shiftWitaDate } from '../lib/dateUtils';
 import {
+  deleteDailyJournal,
   fetchDashboardData,
   getCurrentTeacherSession,
   signOutTeacher,
@@ -127,6 +128,11 @@ export default function TeacherDashboardPage() {
   const handleLogout = async () => {
     await signOutTeacher();
     navigate('/login', { replace: true });
+  };
+
+  const handleDeleteJournal = async (journalId) => {
+    await deleteDailyJournal(journalId);
+    await loadData();
   };
 
   if (!authChecked) {
@@ -373,7 +379,11 @@ export default function TeacherDashboardPage() {
                   chartRefs={chartRefs}
                 />
 
-                <RawDataTable journals={filteredJournals} questions={visibleQuestions} />
+                <RawDataTable
+                  journals={filteredJournals}
+                  questions={visibleQuestions}
+                  onDeleteJournal={handleDeleteJournal}
+                />
               </>
             )}
           </>

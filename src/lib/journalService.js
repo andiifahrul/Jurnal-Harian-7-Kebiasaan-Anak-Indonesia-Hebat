@@ -258,6 +258,18 @@ export async function submitDailyJournal({ student_id, journal_date, answers }) 
   return journalRow;
 }
 
+export async function deleteDailyJournal(journalId) {
+  if (!isSupabaseConfigured) {
+    saveLocalJournals(getLocalJournals().filter((j) => j.id !== journalId));
+    return;
+  }
+  const { error } = await supabase
+    .from('daily_journals')
+    .delete()
+    .eq('id', journalId);
+  if (error) throw error;
+}
+
 // ============================================================================
 // AUTENTIKASI & DASHBOARD GURU / ADMIN
 // ============================================================================

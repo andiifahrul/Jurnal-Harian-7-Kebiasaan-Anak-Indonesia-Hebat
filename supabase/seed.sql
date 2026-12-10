@@ -1,0 +1,8 @@
+-- Tidak ada data dummy siswa atau pertanyaan.
+-- Siswa dan pertanyaan jurnal diisi langsung oleh Wali Kelas / Admin melalui Dashboard.
+--
+-- Untuk mendaftarkan akun login (yang dibuat di Authentication -> Users) sebagai Admin:
+-- INSERT INTO public.profiles (id, full_name, role)
+-- SELECT id, 'Admin SMPN 7 Bulukumba', 'admin'
+-- FROM auth.users WHERE email = 'admin@gmail.com'
+-- ON CONFLICT (id) DO UPDATE SET role = 'admin';

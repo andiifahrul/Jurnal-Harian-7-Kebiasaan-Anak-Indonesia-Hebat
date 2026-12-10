@@ -46,6 +46,7 @@ export function formatAnswerDisplay(journal, question) {
 
 export default function RawDataTable({ journals, questions, onDeleteJournal }) {
   const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState('');
 
   const handleDelete = async (j) => {
     if (
@@ -57,9 +58,12 @@ export default function RawDataTable({ journals, questions, onDeleteJournal }) {
     ) {
       return;
     }
+    setDeleteError('');
     setDeletingId(j.id);
     try {
       await onDeleteJournal?.(j.id);
+    } catch (err) {
+      setDeleteError(err.message || 'Gagal menghapus jawaban siswa.');
     } finally {
       setDeletingId(null);
     }
@@ -75,6 +79,12 @@ export default function RawDataTable({ journals, questions, onDeleteJournal }) {
           {journals.length} catatan
         </span>
       </div>
+
+      {deleteError && (
+        <div className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+          {deleteError}
+        </div>
+      )}
 
       {journals.length === 0 ? (
         <p className="py-8 text-center text-sm text-slate-500">

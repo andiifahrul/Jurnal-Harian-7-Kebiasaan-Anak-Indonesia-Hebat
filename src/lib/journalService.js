@@ -263,11 +263,17 @@ export async function deleteDailyJournal(journalId) {
     saveLocalJournals(getLocalJournals().filter((j) => j.id !== journalId));
     return;
   }
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('daily_journals')
     .delete()
-    .eq('id', journalId);
+    .eq('id', journalId)
+    .select('id');
   if (error) throw error;
+  if (!data || data.length === 0) {
+    throw new Error(
+      'Data tidak terhapus. Pastikan Anda sudah menjalankan query GRANT DELETE & POLICY DELETE untuk daily_journals di Supabase SQL Editor.'
+    );
+  }
 }
 
 // ============================================================================
